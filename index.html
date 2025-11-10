@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindmap: Lộ trình Khóa học AI cho Trung tâm Đào tạo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .title h1 {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .title p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(24,90,157,0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .actions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(24,90,157,0.35);
+        }
+
+        .actions button:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 18px rgba(24,90,157,0.3);
+        }
+
+        .status {
+            text-align: center;
+            font-size: 14px;
+            color: #2e7d32;
+            font-weight: 600;
+            min-height: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .mindmap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .node {
+            background: linear-gradient(135deg, var(--color1), var(--color2));
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .node h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .node ul {
+            list-style: none;
+        }
+        
+        .node li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .node li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+        
+        .node-1 { --color1: #667eea; --color2: #764ba2; }
+        .node-2 { --color1: #f093fb; --color2: #f5576c; }
+        .node-3 { --color1: #4facfe; --color2: #00f2fe; }
+        .node-4 { --color1: #43e97b; --color2: #38f9d7; }
+        .node-5 { --color1: #fa709a; --color2: #fee140; }
+        .node-6 { --color1: #feca57; --color2: #ff9ff3; }
+        .node-7 { --color1: #ff6b6b; --color2: #feca57; }
+    .node-8 { --color1: #56ab2f; --color2: #a8e063; }
+    .node-9 { --color1: #0093e9; --color2: #80d0c7; }
+    .node-10 { --color1: #f77062; --color2: #fe5196; }
+    .node-11 { --color1: #7f53ac; --color2: #647dee; }
+    .node-12 { --color1: #ff9966; --color2: #ff5e62; }
+
+        .timeline {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .timeline h2 {
+            font-size: 28px;
+            color: #3949ab;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .phase {
+            background: linear-gradient(135deg, rgba(103,114,229,0.15), rgba(118,75,162,0.15));
+            border: 2px solid rgba(103,114,229,0.4);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .phase h3 {
+            font-size: 20px;
+            color: #3f51b5;
+            margin-bottom: 12px;
+        }
+
+        .phase .meta {
+            font-size: 14px;
+            color: #5c6bc0;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .phase ul {
+            list-style: none;
+        }
+
+        .phase li {
+            margin: 8px 0;
+            padding-left: 18px;
+            position: relative;
+            color: #37474f;
+        }
+
+        .phase li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #43a047;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 15px;
+            padding: 30px;
+            border: 3px solid #43a047;
+        }
+        
+        .footer h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .footer p {
+            color: #2e7d32;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+        
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 8px;
+            border-radius: 5px;
+            color: #f57f17;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <h1>🎓 LỘ TRÌNH KHÓA HỌC AI CHO TRUNG TÂM ĐÀO TẠO</h1>
+            <p>Thiết kế cho học viên nhỏ tuổi chưa quen máy tính, triển khai linh hoạt theo mô-đun</p>
+        </div>
+
+        <div class="actions">
+            <button id="copy-mindmap">📋 Copy Mindmap</button>
+            <button id="download-mindmap">⬇️ Tải Mindmap (.txt)</button>
+        </div>
+        <div id="export-status" class="status"></div>
+        
+        <div class="mindmap">
+            <div class="node node-1">
+                <h2>🎯 MỤC TIÊU CHUNG</h2>
+                <ul>
+                    <li>Làm quen AI tự nhiên qua trải nghiệm thực tế</li>
+                    <li>Phát triển tư duy logic, phân tích, sáng tạo</li>
+                    <li>Hình thành ý thức công nghệ tích cực</li>
+                    <li>Đạo đức số từ sớm</li>
+                </ul>
+            </div>
+            
+            <div class="node node-2">
+                <h2>📚 KHÓA KICKOFF (6-8 TUỔI)</h2>
+                <ul>
+                    <li>Chuỗi 4 buổi 90 phút kể chuyện & phim về robot học hỏi</li>
+                    <li>Workshop vẽ/nặn robot, đóng vai AI trợ giúp đời sống</li>
+                    <li>Trò chơi đoán hình, đoán giọng trên tablet/loa thông minh</li>
+                    <li><strong>→ Giúp trẻ thấy AI thân thiện, chủ động đặt câu hỏi</strong></li>
+                </ul>
+            </div>
+            
+            <div class="node node-3">
+                <h2>🚀 KHÓA EXPLORER (9-11 TUỔI)</h2>
+                <ul>
+                    <li>Teachable Machine bản đơn giản với camera tablet</li>
+                    <li>ScratchJr & Scratch AI extensions kéo-thả dữ liệu ảnh</li>
+                    <li>Dự án nhóm mini: AI phân loại cảm xúc, nhạc cụ, biểu cảm</li>
+                    <li>Trải nghiệm "AI vs Con người" và thảo luận đạo đức</li>
+                    <li><strong>→ Hình thành tư duy dữ liệu & hợp tác nhóm</strong></li>
+                </ul>
+            </div>
+            
+            <div class="node node-4">
+                <h2>⚙️ CÔNG CỤ TRIỂN KHAI</h2>
+                <ul>
+                    <li>📱 Điện thoại hoặc tablet + Internet</li>
+                    <li>🎮 Scratch Jr, Teachable Machine</li>
+                    <li>🎨 Toontastic 3D, QuickDraw</li>
+                    <li>📺 Video hoạt hình Việt hóa</li>
+                    <li>📖 Thẻ học AI, giáo trình mini</li>
+                </ul>
+            </div>
+            
+            <div class="node node-5">
+                <h2>🧑‍🏫 PHƯƠNG PHÁP DẠY</h2>
+                <ul>
+                    <li>Thiết kế mô-đun 90 phút, kết hợp hoạt động tay - não</li>
+                    <li>Mô hình blended: 70% thực hành, 30% kể chuyện & thảo luận</li>
+                    <li>Nhóm nhỏ 6-10 học viên với mentor đồng hành</li>
+                    <li>Liên kết liên môn: Toán, Mỹ thuật, Khoa học, Kỹ năng sống</li>
+                    <li>Báo cáo tiến độ sau mỗi mô-đun cho phụ huynh</li>
+                </ul>
+            </div>
+            
+            <div class="node node-6">
+                <h2>👨‍👩‍👧 DÀNH CHO PHỤ HUYNH</h2>
+                <ul>
+                    <li>✅ Phát triển tư duy phân tích sớm</li>
+                    <li>✅ Nền tảng cho nghề tương lai</li>
+                    <li>✅ An toàn số, nhận biết tin giả</li>
+                    <li>✅ Không cần kiến thức lập trình</li>
+                    <li>✅ Chơi cùng con, quan sát cùng con</li>
+                </ul>
+            </div>
+            
+            <div class="node node-7">
+                 <h2>🌱 KẾT QUẢ MONG ĐỢI</h2>
+                <ul>
+                    <li>Học viên hiểu & yêu công nghệ</li>
+                    <li>Biết AI là công cụ học, không sợ máy</li>
+                    <li>Sử dụng công nghệ an toàn, có trách nhiệm</li>
+                    <li>Phụ huynh an tâm về lộ trình phát triển</li>
+                </ul>
+            </div>
+
+            <div class="node node-11">
+                <h2>🖥️ KHÓA BUILDER (12-13 TUỔI)</h2>
+                <ul>
+                    <li>Làm quen máy tính & bàn phím qua mini-game lập trình</li>
+                    <li>Scratch + Machine Learning for Kids xây mô hình phân loại</li>
+                    <li>Teachable Machine nâng cao với bộ dữ liệu tự thu & gắn nhãn</li>
+                    <li>Giới thiệu Python qua nền tảng web (Code.org, JupyterLite)</li>
+                </ul>
+            </div>
+
+            <div class="node node-12">
+                <h2>🤖 KHÓA INNOVATOR (14-15 TUỔI)</h2>
+                <ul>
+                    <li>Dự án cuối khóa: chatbot, phân loại ảnh hoặc nhận diện âm thanh</li>
+                    <li>Tích hợp phần cứng: Micro:bit, Arduino, cảm biến IoT</li>
+                    <li>Workshop đạo đức AI, bản quyền dữ liệu, an toàn không gian số</li>
+                    <li>Pitching Day với mentor doanh nghiệp công nghệ</li>
+                </ul>
+            </div>
+
+            <div class="node node-8">
+                <h2>🧰 THIẾT BỊ TRUNG TÂM</h2>
+                <ul>
+                    <li>Phòng lab 12-16 máy tính cấu hình GPU nhẹ, màn hình lớn</li>
+                    <li>Màn hình tương tác/Projector + loa thông minh hỗ trợ tiếng Việt</li>
+                    <li>Bộ kit phần cứng: Micro:bit, Makey Makey, cảm biến IoT, robot giáo dục</li>
+                    <li>Camera USB, micro thu âm, đèn chiếu sáng cho studio mini</li>
+                    <li>Bộ dữ liệu in sẵn, bảng từ, thẻ QR và thiết bị lưu trữ dùng chung</li>
+                </ul>
+            </div>
+
+            <div class="node node-9">
+                <h2>🔗 HẠ TẦNG & BẢO MẬT</h2>
+                <ul>
+                    <li>Wi-Fi học đường với bộ lọc nội dung</li>
+                    <li>Tài khoản học sinh quản trị tập trung</li>
+                    <li>Nội dung ngoại tuyến dự phòng khi mất mạng</li>
+                    <li>Chính sách bảo vệ dữ liệu cá nhân phụ huynh ký</li>
+                </ul>
+            </div>
+
+            <div class="node node-10">
+                <h2>🛰️ CÔNG NGHỆ MỚI</h2>
+                <ul>
+                    <li>Ứng dụng AI tạo hình, kể chuyện hỗ trợ tiếng Việt</li>
+                    <li>Thực tế tăng cường (AR) cho bài học tương tác</li>
+                    <li>Đồ chơi STEM tích hợp cảm biến & AI</li>
+                    <li>Nền tảng học tập số có AI trợ giảng</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>🗓️ LỘ TRÌNH & LỊCH HỌC CHI TIẾT</h2>
+            <div class="timeline-grid">
+                <div class="phase">
+                    <h3>Kickoff (2 tuần)</h3>
+                    <div class="meta">4 buổi · 90 phút/buổi · 2 buổi/tuần</div>
+                    <ul>
+                        <li>Buổi 1: Khai giảng, kể chuyện AI & trò chơi nhập vai</li>
+                        <li>Buổi 2: Workshop vẽ/nặn robot + trình diễn QuickDraw</li>
+                        <li>Buổi 3: Hoạt động đoán hình, đoán giọng với thiết bị</li>
+                        <li>Buổi 4: Mini showcase cho phụ huynh, tổng kết nhận thức</li>
+                    </ul>
+                </div>
+                <div class="phase">
+                    <h3>Explorer (3 tuần)</h3>
+                    <div class="meta">6 buổi · 120 phút/buổi · 2 buổi/tuần</div>
+                    <ul>
+                        <li>Buổi 1-2: Teachable Machine cơ bản & trò chơi dữ liệu</li>
+                        <li>Buổi 3-4: ScratchJr/Scratch AI kéo-thả, thử nghiệm mô hình</li>
+                        <li>Buổi 5: Dự án nhóm nhỏ – phân loại cảm xúc/âm thanh</li>
+                        <li>Buổi 6: Demo Day nội bộ + phản hồi phụ huynh</li>
+                    </ul>
+                </div>
+                <div class="phase">
+                    <h3>Builder (4 tuần)</h3>
+                    <div class="meta">8 buổi · 150 phút/buổi · 2 buổi/tuần</div>
+                    <ul>
+                        <li>Buổi 1-2: Làm quen máy tính & thuật toán với Scratch</li>
+                        <li>Buổi 3-4: Machine Learning for Kids – tạo & thử mô hình</li>
+                        <li>Buổi 5-6: Thu thập dữ liệu, gắn nhãn, đánh giá độ chính xác</li>
+                        <li>Buổi 7: Giới thiệu Python qua nền tảng trực tuyến</li>
+                        <li>Buổi 8: Tổng kết, báo cáo tiến độ gửi phụ huynh</li>
+                    </ul>
+                </div>
+                <div class="phase">
+                    <h3>Innovator (5 tuần)</h3>
+                    <div class="meta">10 buổi · 150 phút/buổi · 2 buổi/tuần</div>
+                    <ul>
+                        <li>Buổi 1-2: Lựa chọn đề tài chatbot/vision/audio & lập kế hoạch</li>
+                        <li>Buổi 3-6: Phát triển sản phẩm với ScratchX, App Inventor, mBlock AI</li>
+                        <li>Buổi 7-8: Tích hợp phần cứng (Micro:bit/Arduino) & thử nghiệm</li>
+                        <li>Buổi 9: Workshop đạo đức AI, bảo vệ dữ liệu, chuẩn bị pitch</li>
+                        <li>Buổi 10: Demo Day với mentor doanh nghiệp & phản hồi chuyên môn</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h2>🧩 MỞ RỘNG LỘ TRÌNH</h2>
+            <p><span class="highlight">Sau Innovator:</span> Triển khai khóa Pro với Python, mô hình trên cloud, hackathon nội bộ</p>
+            <p><span class="highlight">Kết nối doanh nghiệp:</span> Mời mentor từ startup AI, tổ chức tham quan phòng lab, chương trình thực tập mini</p>
+            <p><span class="highlight">Mục tiêu dài hạn:</span> Xây dựng học viên sở hữu portfolio dự án AI và tư duy công nghệ lành mạnh</p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const statusEl = document.getElementById('export-status');
+
+            function buildMindmapText() {
+                const lines = [];
+                const titleEl = document.querySelector('.title h1');
+                if (titleEl) {
+                    lines.push(titleEl.innerText.trim());
+                }
+
+                document.querySelectorAll('.node').forEach(node => {
+                    const heading = node.querySelector('h2');
+                    if (!heading) return;
+                    lines.push(`- ${heading.innerText.trim()}`);
+                    node.querySelectorAll('li').forEach(item => {
+                        lines.push(`  - ${item.innerText.trim()}`);
+                    });
+                });
+
+                const timeline = document.querySelectorAll('.phase');
+                if (timeline.length) {
+                    lines.push('- Lộ trình chi tiết');
+                    timeline.forEach(phase => {
+                        const phaseTitle = phase.querySelector('h3');
+                        const meta = phase.querySelector('.meta');
+                        if (phaseTitle) {
+                            const metaText = meta ? ` (${meta.innerText.trim()})` : '';
+                            lines.push(`  - ${phaseTitle.innerText.trim()}${metaText}`);
+                        }
+                        phase.querySelectorAll('li').forEach(item => {
+                            lines.push(`    - ${item.innerText.trim()}`);
+                        });
+                    });
+                }
+
+                return lines.join('\n');
+            }
+
+            function showStatus(message, isError) {
+                if (!statusEl) return;
+                statusEl.innerText = message;
+                statusEl.style.color = isError ? '#c62828' : '#2e7d32';
+                if (message) {
+                    setTimeout(() => {
+                        statusEl.innerText = '';
+                    }, 3500);
+                }
+            }
+
+            async function copyMindmap() {
+                try {
+                    const text = buildMindmapText();
+                    await navigator.clipboard.writeText(text);
+                    showStatus('Đã copy cấu trúc mindmap vào clipboard.', false);
+                } catch (error) {
+                    showStatus('Không copy được, hãy thử lại hoặc dùng nút tải về.', true);
+                }
+            }
+
+            function downloadMindmap() {
+                try {
+                    const text = buildMindmapText();
+                    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'mindmap-ai-center.txt';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    showStatus('Đã tải file mindmap dạng .txt.', false);
+                } catch (error) {
+                    showStatus('Không tải được file, hãy thử lại.', true);
+                }
+            }
+
+            const copyBtn = document.getElementById('copy-mindmap');
+            const downloadBtn = document.getElementById('download-mindmap');
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', copyMindmap);
+            }
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', downloadMindmap);
+            }
+        })();
+    </script>
+</body>
+</html>
